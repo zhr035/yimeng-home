@@ -15,14 +15,34 @@
 
 ## 预览与演示（Preview & Demo）
 
-> **在线演示（Demo URL）**：`https://zhr035.com` *(持续部署与迭代中，可替换为你的最新演示地址)*
+> **在线演示（Demo URL）**：https://zhr035.com *(持续部署与迭代中)*
 
-| 桌面端 · 第一幕成片（Desktop Beauty） | 移动端 · 第一幕竖屏（Mobile Portrait） |
-| :---: | :---: |
-| ![Desktop Preview Placeholder](docs/preview-desktop.png) | ![Mobile Preview Placeholder](docs/preview-mobile.png) |
-| *（待补充：建议放入 `1440×810` 成片截图）* | *（待补充：建议放入 `390×844` 竖屏截图）* |
+### 第一幕「纸上起风」实机渲染效果（WebGL 2 实时渲染）
 
-> 提示：你也可以在本地通过调试参数 `?mode=clay`（白模）、`?mode=normals`（法线）、`?mode=clay&scale=1`（物理比例尺）或 `?perf=1`（性能与显存浮层）截取技术审片图并替换上方占位链接。
+<table>
+  <tr>
+    <td align="center" width="74%">
+      <img src="docs/preview-desktop.png" alt="第一幕桌面端实时渲染成片" width="100%" /><br />
+      <sub><b>桌面端成片（1440×810）</b> · 清晨暖阳窗格光影、A4 手工棉纸柱面卷曲、拉丝黄铜镇尺与寿山石印章</sub>
+    </td>
+    <td align="center" width="26%">
+      <img src="docs/preview-mobile.png" alt="第一幕移动端竖屏实时渲染成片" width="100%" /><br />
+      <sub><b>移动端竖屏（390×844）</b> · 独立竖屏构图与固定比例 A4 纸</sub>
+    </td>
+  </tr>
+</table>
+
+### 三种后台可切换光影情绪 & 白模（Clay）几何检视
+
+| 三种光影情绪对比（清晨暖阳 / 柔和阴天 / 日落金光） |
+| :---: |
+| ![三种光影情绪对比](docs/preview-moods.png) |
+
+| 白模几何与软阴影检视（`?mode=clay`） |
+| :---: |
+| ![第一幕白模模式检视](docs/preview-clay.png) |
+
+> 提示：本地开发环境下还可通过 `?mode=normals`（法线视图）、`?mode=clay&scale=1`（物理比例尺网格）或 `?perf=1`（帧耗时与 GPU 显存实时面板）进行技术审片。
 
 ---
 
