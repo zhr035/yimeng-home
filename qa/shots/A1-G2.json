@@ -1,0 +1,23 @@
+{
+  "package": "A1-G2",
+  "shots": [
+    { "name": "d-beauty", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "d-clay", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay" },
+    { "name": "d-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals" },
+    { "name": "d-mood-overcast", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&mood=overcast" },
+    { "name": "d-mood-golden", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&mood=golden" },
+    { "name": "d-sway-t0", "device": "desktop", "url": "/?act=a1&t=0.0&freeze=1&mode=beauty&hud=0" },
+    { "name": "d-sway-t5", "device": "desktop", "url": "/?act=a1&t=5.0&freeze=1&mode=beauty&hud=0" },
+    { "name": "d-detail-paperweight", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&cam=paperweight&hud=0" },
+    { "name": "d-detail-seal", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&cam=seal&hud=0" },
+    { "name": "d-detail-sketch", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&cam=sketch&hud=0" },
+    { "name": "d-detail-curl", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&cam=curl&hud=0" },
+    { "name": "d-detail-curl-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals&cam=curl&hud=0" },
+    { "name": "m-beauty", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "m-normals", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=normals" },
+    { "name": "m-mood-golden", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty&mood=golden" },
+    { "name": "d-a2-beauty", "device": "desktop", "url": "/?act=a2&t=4.2&freeze=1&mode=beauty" },
+    { "name": "d-perf-high", "device": "desktop", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-desktop-a1-high.json" },
+    { "name": "m-perf-high", "device": "mobile", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-mobile-a1-high.json" }
+  ]
+}

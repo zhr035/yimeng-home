@@ -1,0 +1,19 @@
+services:
+  yimeng-home:
+    build: .
+    container_name: yimeng-home
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3099:3099"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3099
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: "true"
+      DATA_DIR: /app/data
+      INIT_ADMIN_USER: ${INIT_ADMIN_USER:-admin}
+      INIT_ADMIN_PASS: ${INIT_ADMIN_PASS:-ChangeMe@2026!}
+      INIT_ADMIN_KEY: ${INIT_ADMIN_KEY:-}
+    volumes:
+      - ./data:/app/data

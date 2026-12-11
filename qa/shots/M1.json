@@ -1,0 +1,32 @@
+{
+  "package": "M1",
+  "shots": [
+    { "name": "d-beauty", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "d-clay", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay" },
+    { "name": "d-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals" },
+    { "name": "m-beauty", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "m-clay", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=clay" },
+    { "name": "d-detail-a1-scale", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay&scale=1" },
+    { "name": "d-detail-a2-scale", "device": "desktop", "url": "/?act=a2&t=6.0&freeze=1&mode=clay&scale=1" },
+    { "name": "d-a2-beauty", "device": "desktop", "url": "/?act=a2&t=6.0&freeze=1&mode=beauty" },
+    { "name": "d-a2-clay", "device": "desktop", "url": "/?act=a2&t=6.0&freeze=1&mode=clay" },
+    { "name": "d-a2-normals", "device": "desktop", "url": "/?act=a2&t=6.0&freeze=1&mode=normals" },
+    { "name": "m-a2-beauty", "device": "mobile", "url": "/?act=a2&t=6.0&freeze=1&mode=beauty" },
+    { "name": "m-a2-clay", "device": "mobile", "url": "/?act=a2&t=6.0&freeze=1&mode=clay" },
+    { "name": "d-a2-sites8", "device": "desktop", "url": "/?act=a2&t=6.0&freeze=1&sites=8" },
+    { "name": "trans-p10", "device": "desktop", "url": "/?act=a1&to=a2&trans=dissolve&p=0.1&t=4.2&freeze=1" },
+    { "name": "trans-p30", "device": "desktop", "url": "/?act=a1&to=a2&trans=dissolve&p=0.3&t=4.2&freeze=1" },
+    { "name": "trans-p50", "device": "desktop", "url": "/?act=a1&to=a2&trans=dissolve&p=0.5&t=4.2&freeze=1" },
+    { "name": "trans-p70", "device": "desktop", "url": "/?act=a1&to=a2&trans=dissolve&p=0.7&t=4.2&freeze=1" },
+    { "name": "trans-p90", "device": "desktop", "url": "/?act=a1&to=a2&trans=dissolve&p=0.9&t=4.2&freeze=1" },
+    { "name": "d-fold-p50", "device": "desktop", "url": "/?act=a1&to=a2&trans=fold&p=0.5&t=4.2&freeze=1" },
+    { "name": "d-v9-textref", "device": "desktop", "url": "/?textref=1" },
+    { "name": "m-v9-textref", "device": "mobile", "url": "/?textref=1" },
+    { "name": "d-overview", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1", "action": "openOverview", "waitMs": 450 },
+    { "name": "d-perf-high", "device": "desktop", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-desktop-a1-high.json" },
+    { "name": "d-a2-perf-high", "device": "desktop", "url": "/?act=a2&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-desktop-a2-high.json" },
+    { "name": "m-perf-high", "device": "mobile", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-mobile-a1-high.json" },
+    { "name": "m-a2-perf-high", "device": "mobile", "url": "/?act=a2&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-mobile-a2-high.json" },
+    { "name": "d-perf-low", "device": "desktop", "url": "/?act=a2&tier=low&perf=1", "waitMs": 2200, "perfJson": "perf-a2-low.json" }
+  ]
+}

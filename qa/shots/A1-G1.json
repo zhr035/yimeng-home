@@ -1,0 +1,18 @@
+{
+  "package": "A1-G1",
+  "shots": [
+    { "name": "d-beauty", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "d-clay", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay" },
+    { "name": "d-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals" },
+    { "name": "d-scale", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay&scale=1" },
+    { "name": "d-detail-paperweight", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay&cam=paperweight&hud=0" },
+    { "name": "d-detail-paperweight-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals&cam=paperweight&hud=0" },
+    { "name": "d-detail-seal", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=clay&cam=seal&hud=0" },
+    { "name": "d-detail-seal-normals", "device": "desktop", "url": "/?act=a1&t=4.2&freeze=1&mode=normals&cam=seal&hud=0" },
+    { "name": "m-beauty", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=beauty" },
+    { "name": "m-clay", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=clay" },
+    { "name": "m-scale", "device": "mobile", "url": "/?act=a1&t=4.2&freeze=1&mode=clay&scale=1" },
+    { "name": "d-perf-high", "device": "desktop", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-desktop-a1-high.json" },
+    { "name": "m-perf-high", "device": "mobile", "url": "/?act=a1&tier=high&perf=1", "waitMs": 2400, "perfJson": "perf-mobile-a1-high.json" }
+  ]
+}

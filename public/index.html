@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="description" content="<!--SSR_DESCRIPTION-->" />
+    <meta name="keywords" content="<!--SSR_KEYWORDS-->" />
+    <title><!--SSR_TITLE--></title>
+    <link rel="icon" href="<!--SSR_FAVICON-->" />
+    <link rel="stylesheet" href="/styles.css" />
+    <!--SSR_INITIAL_DATA-->
+    <!--SSR_CUSTOM_HEAD-->
+  </head>
+  <body>
+    <!-- Boot veil (gated on Beat-0 4K layers, hidden immediately in ?screenshot=1) -->
+    <div id="stage-loader" aria-hidden="true">
+      <div class="loader-mark">
+        <span class="loader-ring"></span>
+        <span class="loader-glyph" id="loader-glyph"><!--SSR_COVER_TITLE--></span>
+      </div>
+    </div>
+
+    <!-- Bar-free corner header: hidden at p = 0, revealed gently once scrolling starts -->
+    <header id="site-header" class="corner-header" inert aria-label="站点导航">
+      <a href="#top" id="brand-home-btn" class="brand-wordmark" data-qa-label="brand-wordmark">忆梦</a>
+      <div class="header-actions">
+        <button type="button" id="open-nav-btn" class="header-btn">空间目录</button>
+        <button type="button" id="open-contact-btn" class="header-btn header-btn-accent">联系我</button>
+      </div>
+    </header>
+
+    <!-- Fixed full-viewport 4K 2.5D multi-plane stage -->
+    <main id="parallax-stage" class="stage-viewport" aria-label="忆梦个人主页">
+      <!-- Shared 16:9 overscan canvas strictly for 4K visual plates, Z-sandwiched cover title & wipes -->
+      <div class="stage-canvas" id="stage-canvas">
+        <section class="scene-layer-group" id="scene-1" data-scene="s1" aria-label="封面背景">
+          <img id="s1-scene" class="plane plane-scene" src="/assets/layers/s1-scene-3840.webp" alt="夜墨观景台与静湖暮色" fetchpriority="high" />
+          <div class="cover-title-plane" id="s1-title-plane">
+            <h1 class="cover-title" id="cover-title" data-qa-label="cover-title"><!--SSR_COVER_TITLE--></h1>
+          </div>
+          <img id="s1-mid" class="plane plane-mid" src="/assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+          <img id="s1-near" class="plane plane-near" src="/assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        </section>
+
+        <section class="scene-layer-group" id="scene-2" data-scene="s2" aria-label="夜墨书房背景">
+          <img id="s2-scene" class="plane plane-scene" src="/assets/layers/s2-scene-3840.webp" alt="夜墨书房与窗外远山" />
+          <img id="s2-mid" class="plane plane-mid" src="/assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" />
+          <img id="s2-near" class="plane plane-near" src="/assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" />
+        </section>
+
+        <section class="scene-layer-group" id="scene-3" data-scene="s3" aria-label="星梦展厅背景">
+          <img id="s3-scene" class="plane plane-scene" src="/assets/layers/s3-scene-3840.webp" alt="玄武岩当代展厅长廊" />
+          <img id="s3-mid" class="plane plane-mid" src="/assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" />
+          <img id="s3-near" class="plane plane-near" src="/assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" />
+        </section>
+
+        <section class="scene-layer-group" id="scene-4" data-scene="s4" aria-label="静夜庭轩背景">
+          <img id="s4-scene" class="plane plane-scene" src="/assets/layers/s4-scene-3840.webp" alt="雨后静夜庭院与石灯倒影" />
+          <img id="s4-mid" class="plane plane-mid" src="/assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" />
+          <img id="s4-near" class="plane plane-near" src="/assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" />
+        </section>
+
+        <section class="scene-layer-group" id="scene-5" data-scene="s5" aria-label="星尘彼岸背景">
+          <img id="s5-scene" class="plane plane-scene" src="/assets/layers/s5-scene-3840.webp" alt="午夜镜湖与微光水榭" />
+          <img id="s5-mid" class="plane plane-mid" src="/assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" />
+          <img id="s5-near" class="plane plane-near" src="/assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" />
+        </section>
+
+        <!-- One-Way Physical Transition Wipes -->
+        <div class="wipe-layer" id="wipe-12" aria-hidden="true">
+          <img id="w12-img" class="plane" src="/assets/layers/w12-column-3840.webp" alt="" />
+        </div>
+        <div class="wipe-layer" id="wipe-23" aria-hidden="true">
+          <img id="w23-img" class="plane" src="/assets/layers/w23-column-3840.webp" alt="" />
+        </div>
+        <div class="wipe-layer wipe-doors" id="wipe-34" aria-hidden="true">
+          <img id="w34-left" class="plane" src="/assets/layers/w34-door-left-3840.webp" alt="" />
+          <img id="w34-right" class="plane" src="/assets/layers/w34-door-right-3840.webp" alt="" />
+        </div>
+        <div class="wipe-layer" id="wipe-45" aria-hidden="true">
+          <img id="w45-img" class="plane" src="/assets/layers/w45-parapet-3840.webp" alt="" />
+        </div>
+      </div>
+
+      <!-- Viewport-locked copy pockets (zero overscan clipping across 16:10, 16:9, and 390x844 mobile) -->
+      <div class="copy-overlay" id="copy-overlay">
+        <!-- Scene 1 Cover Motto (calm lower-left stone terrace pocket) -->
+        <div class="copy-layer copy-cover" id="s1-copy">
+          <p class="cover-motto" id="cover-motto">我热爱你所热爱的一切！</p>
+        </div>
+
+        <!-- Scene 2 Copy: Profile + Local Daily Quote -->
+        <div class="copy-layer copy-left" id="s2-copy">
+          <div class="copy-inner">
+            <div class="profile-identity" id="profile-identity">
+              <img id="profile-avatar" class="profile-avatar" src="/assets/brand/yimeng-avatar.png" alt="忆梦头像" />
+              <div class="profile-meta">
+                <span class="profile-name" id="profile-name">忆梦</span>
+                <span class="profile-role" id="profile-role">中国 · 武汉</span>
+              </div>
+            </div>
+            <h2 class="scene-heading" id="s2-heading">写给现实世界的安静作品</h2>
+            <p class="scene-body" id="s2-body">
+              热爱设计与全栈折腾的探索者，喜欢用代码把脑海里的画面与工具做成真正可用的作品。这里收录公开的博客笔记与个人项目展厅，欢迎慢慢逛。
+            </p>
+            <div class="quote-block" id="quote-block">
+              <blockquote class="quote-text" id="quote-text">世事一场大梦，人生几度秋凉。</blockquote>
+              <div class="quote-footer">
+                <span class="quote-author" id="quote-author">苏轼</span>
+                <button type="button" class="text-action" id="refresh-quote-btn">换一句</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 3 Copy: Public Spaces -->
+        <div class="copy-layer copy-left" id="s3-copy">
+          <div class="copy-inner">
+            <h2 class="scene-heading" id="s3-heading">正在生长的公开空间</h2>
+            <p class="scene-body" id="s3-body">
+              把长文笔记留在博客，把打磨过的数字作品收进展厅。点击任意空间，直接推门进入。
+            </p>
+            <div class="space-list" id="sites-list"></div>
+          </div>
+        </div>
+
+        <!-- Scene 4 Copy: Lifestyle & Optional Friends -->
+        <div class="copy-layer copy-right" id="s4-copy">
+          <div class="copy-inner">
+            <h2 class="scene-heading" id="s4-heading">规律作息，长期主义</h2>
+            <p class="scene-body" id="s4-body">
+              好作品离不开稳定的节奏与持续的积累，在日常与兴趣之间保持清醒和松弛。
+            </p>
+            <div class="lifestyle-grid" id="lifestyle-grid">
+              <div class="routine-list" id="routine-list"></div>
+              <div class="interest-list" id="interest-list"></div>
+            </div>
+            <div class="scene-actions" id="s4-actions"></div>
+          </div>
+        </div>
+
+        <!-- Scene 5 Copy: Contact Finale + Compliant ICP Footer -->
+        <div class="copy-layer copy-finale" id="s5-copy">
+          <div class="finale-center">
+            <h2 class="scene-heading" id="s5-heading">山海可越，欢迎来信</h2>
+            <p class="scene-body finale-body" id="s5-body">
+              无论是交流想法、分享作品，还是简单打声招呼，都可以通过下面的方式找到我。
+            </p>
+            <div class="contact-strip" id="contact-strip"></div>
+            <p class="uptime-line" id="uptime-line"></p>
+          </div>
+          <footer class="compliance-footer" id="compliance-footer">
+            <!--SSR_FOOTER_COMPLIANCE-->
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scroll track spacer driving continuous progress p in [0..1] -->
+    <div id="scroll-track" aria-hidden="true"></div>
+
+    <!-- Navigation & Directory Dialog -->
+    <dialog id="nav-dialog" class="modal-sheet" aria-labelledby="nav-dialog-title">
+      <div class="modal-head">
+        <h3 id="nav-dialog-title">空间目录</h3>
+        <button type="button" class="modal-close" data-close-dialog>关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-group">
+          <p class="dialog-label">场景跳转</p>
+          <div class="chapter-links" id="dialog-chapter-links">
+            <button type="button" class="dialog-row" data-jump="0.00"><span>入梦封面</span><span class="dialog-meta">起点</span></button>
+            <button type="button" class="dialog-row" data-jump="0.29"><span>夜墨书房</span><span class="dialog-meta">简介与一言</span></button>
+            <button type="button" class="dialog-row" data-jump="0.54"><span>星梦展厅</span><span class="dialog-meta">公开空间</span></button>
+            <button type="button" class="dialog-row" data-jump="0.77"><span>静夜庭轩</span><span class="dialog-meta">日常与志趣</span></button>
+            <button type="button" class="dialog-row" data-jump="0.97"><span>星尘彼岸</span><span class="dialog-meta">联系与备案</span></button>
+          </div>
+        </div>
+        <div class="dialog-group" id="dialog-sites-group">
+          <p class="dialog-label">直达公开站点</p>
+          <div class="chapter-links" id="dialog-sites-links"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Contact & QR Dialog -->
+    <dialog id="contact-dialog" class="modal-sheet" aria-labelledby="contact-dialog-title">
+      <div class="modal-head">
+        <h3 id="contact-dialog-title">联系忆梦</h3>
+        <button type="button" class="modal-close" data-close-dialog>关闭</button>
+      </div>
+      <div class="modal-body" id="contact-dialog-body"></div>
+    </dialog>
+
+    <!-- Friends Dialog -->
+    <dialog id="friends-dialog" class="modal-sheet" aria-labelledby="friends-dialog-title">
+      <div class="modal-head">
+        <h3 id="friends-dialog-title">同路友人</h3>
+        <button type="button" class="modal-close" data-close-dialog>关闭</button>
+      </div>
+      <div class="modal-body" id="friends-dialog-body"></div>
+    </dialog>
+
+    <!-- Sponsor Dialog -->
+    <dialog id="sponsor-dialog" class="modal-sheet" aria-labelledby="sponsor-dialog-title">
+      <div class="modal-head">
+        <h3 id="sponsor-dialog-title">赞赏支持</h3>
+        <button type="button" class="modal-close" data-close-dialog>关闭</button>
+      </div>
+      <div class="modal-body" id="sponsor-dialog-body"></div>
+    </dialog>
+
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+    <!--SSR_CUSTOM_FOOTER-->
+  </body>
+</html>

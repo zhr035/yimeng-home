@@ -1,0 +1,35 @@
+{
+  "name": "yimeng-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "忆梦个人主页 (zhr035.com) — 4K Multi-Plane 2.5D Parallax Homepage & Self-Hosted CMS",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.mjs",
+    "start": "node server/index.mjs",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:admin": "npm --prefix admin run build",
+    "dev:admin": "npm --prefix admin run dev",
+    "build": "npm run build:frontend && npm run build:admin",
+    "check:frontend": "npm --prefix frontend run typecheck",
+    "check:admin": "node ./admin/node_modules/typescript/bin/tsc -b ./admin",
+    "check:server": "node ./frontend/node_modules/typescript/bin/tsc -p ./tsconfig.server.json",
+    "check:glsl": "node tools/run-glsl-check.mjs",
+    "test:contract": "node tools/contract-test.mjs",
+    "test:migrate": "node tools/test-migrate.mjs",
+    "shoot": "node tools/shoot.mjs",
+    "check": "npm run check:frontend && npm run check:admin && npm run check:server && npm run check:glsl && npm run test:contract && npm run test:migrate"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.1",
+    "subset-font": "^2.10.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

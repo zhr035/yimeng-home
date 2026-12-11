@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript caches
+dist/
+*.tsbuildinfo
+.vite/
+
+# Runtime database, uploads & local caches
+data/
+work/
+*.db
+*.db-shm
+*.db-wal
+*.bak
+
+# QA screenshots & generated capture outputs (keep qa/shots/ manifests)
+qa-captures/
+qa/*
+!qa/shots/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+__pycache__/
+*.py[cod]
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+

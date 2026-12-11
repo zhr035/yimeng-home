@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title><!--SSR_TITLE--></title>
+  <meta name="description" content="<!--SSR_DESCRIPTION-->" />
+  <meta name="keywords" content="<!--SSR_KEYWORDS-->" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <link rel="icon" href="<!--SSR_FAVICON-->" />
+  <!--SSR_STATIC_CSS-->
+  <!--SSR_INITIAL_DATA-->
+  <!--SSR_CUSTOM_HEAD-->
+</head>
+<body>
+  <!-- SSR Complete Static Homepage (also serves as instant first-paint loader & crawler/reduced-motion view) -->
+  <!--SSR_STATIC_HOME-->
+
+  <!-- Fullscreen WebGL 2 Real-Time Cinema Canvas (fades in 600ms over static home once warm) -->
+  <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+
+  <!-- Visually hidden semantic DOM mirror for WebGL scene typography (§3.5.2 screen-reader accessibility) -->
+  <div id="sr-scene-text" class="sr-only" aria-live="polite"></div>
+
+  <!-- V9 (?textref=1) red semi-transparent DOM SVG reference overlay -->
+  <div id="v9-ref-layer" class="v9-ref-layer" hidden aria-hidden="true"></div>
+
+  <!-- Minimalist Editorial HUD (§3.5.4: top-left wordmark, top-right backgroundless "空间 · 声景 · 目录", bottom compliance) -->
+  <div id="hud-root" class="hud-root theme-light" data-act="a1">
+    <header class="hud-header" aria-label="站点导航">
+      <button type="button" class="brand-wordmark" id="btn-home" aria-label="回到序幕">
+        <span class="brand-seal" aria-hidden="true"></span>
+        <span class="brand-name"><!--SSR_COVER_TITLE--></span>
+      </button>
+
+      <nav class="hud-actions" aria-label="快捷入口">
+        <button type="button" class="hud-text-btn" id="btn-spaces">空间</button>
+        <span class="hud-dot" aria-hidden="true" id="hud-dot-spaces">·</span>
+        <button type="button" class="hud-text-btn" id="btn-audio" aria-pressed="false" title="开启/静音生成式原声 (M)">
+          <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="audio-label">声景</span>
+        </button>
+        <span class="hud-dot" aria-hidden="true">·</span>
+        <button type="button" class="hud-text-btn" id="btn-chapters" aria-expanded="false">目录</button>
+      </nav>
+    </header>
+
+    <!-- Act 01 Interactive DOM Controls (Titles & Daily Quote rendered in WebGL via SceneTextSystem) -->
+    <section class="act-overlay act-overlay-a1 is-active" id="overlay-act-a1" aria-label="序幕交互控件">
+      <button type="button" class="text-action act1-quote-btn" id="btn-next-quote" title="翻换一句">换一句</button>
+      <div class="act1-cta-anchor" id="act1-cta-anchor">
+        <button type="button" class="paper-action-btn" id="btn-embark">
+          <span>折纸启程</span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </button>
+        <span class="hint-caption" id="hero-hint">滑过纸面感受晨风 · 滚轮或空格折纸入海</span>
+      </div>
+    </section>
+
+    <!-- Act 02 Interactive DOM Controls & Live 3D Beacon Projection Anchors (Titles rendered in WebGL) -->
+    <section class="act-overlay act-overlay-a2" id="overlay-act-a2" aria-label="第二幕交互控件">
+      <div class="beacon-layer" id="beacon-layer"></div>
+      <aside class="beacon-card" id="beacon-card" hidden>
+        <div class="beacon-card-head">
+          <strong id="beacon-card-name"></strong>
+          <span id="beacon-card-host"></span>
+        </div>
+        <p id="beacon-card-desc"></p>
+        <a class="beacon-card-link" id="beacon-card-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span>前往访问</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+      <div class="ocean-bottom-bar">
+        <button type="button" class="paper-ghost-btn" id="btn-back-origin">← 返回序幕</button>
+        <span class="hint-caption ocean-hint">拖拽拨动海面 · 点击灯标前往空间</span>
+      </div>
+    </section>
+
+    <!-- Scale grid legend shown only during `?mode=clay&scale=1` -->
+    <div class="scale-legend" id="scale-legend" hidden aria-hidden="true"></div>
+
+    <!-- Right-side cinematic film-strip chapter rail (generated dynamically from ACTS registry, §3.3.1) -->
+    <aside class="chapter-rail" id="chapter-rail" aria-label="电影幕次"></aside>
+
+    <!-- Persistent centered single-line SSR-hydrated compliance footer + static view toggle -->
+    <footer class="compliance-footer" id="compliance-footer" aria-label="备案与版权信息">
+      <div class="compliance-inner" id="compliance-inner">
+        <!--SSR_FOOTER_COMPLIANCE-->
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <button type="button" class="footer-mode-btn" id="btn-static-mode" title="切换为纯文本简洁阅读版">简洁版</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chapter Directory Sheet (generated dynamically from ACTS registry + quick drawers) -->
+  <div class="chapter-popover" id="chapter-popover" hidden role="dialog" aria-label="章节目录">
+    <div class="popover-title">电影章节</div>
+    <div class="popover-list" id="popover-list"></div>
+    <div class="popover-subnav">
+      <button type="button" class="popover-link-btn" id="btn-open-overview">总览 (O)</button>
+      <button type="button" class="popover-link-btn" id="btn-about">关于</button>
+      <button type="button" class="popover-link-btn" id="btn-contact">联系</button>
+      <button type="button" class="popover-link-btn" id="btn-open-help">快捷键 (?)</button>
+    </div>
+  </div>
+
+  <!-- Quick Spaces Drawer / Dialog (all N enabled sites + local filter input) -->
+  <dialog class="cinema-dialog" id="dialog-spaces" aria-labelledby="dialog-spaces-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialog-spaces-title">公开空间</h3>
+          <p class="dialog-sub" id="dialog-spaces-sub" hidden></p>
+        </div>
+        <button type="button" class="dialog-close" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-filter-row">
+        <input
+          type="search"
+          class="dialog-filter-input"
+          id="spaces-filter-input"
+          placeholder="筛选站名、域名或描述…"
+          autocomplete="off"
+        />
+      </div>
+      <div class="dialog-scroll" data-scrollable>
+        <div class="dialog-sites" id="dialog-sites-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- `O` Key Act Overview Dialog (cached 256x144 static snapshots per act, §5.3) -->
+  <dialog class="cinema-dialog cinema-dialog-wide" id="dialog-overview" aria-labelledby="dialog-overview-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialog-overview-title">幕次总览</h3>
+          <p class="dialog-sub">展示已启用幕次的静态快照（256×144 离场缓存）</p>
+        </div>
+        <button type="button" class="dialog-close" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll" data-scrollable>
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- `?` Key Keyboard & Gesture Help Dialog (§5.3) -->
+  <dialog class="cinema-dialog" id="dialog-help" aria-labelledby="dialog-help-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h3 id="dialog-help-title">操作与快捷键</h3>
+        <button type="button" class="dialog-close" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll" data-scrollable>
+        <dl class="help-list">
+          <div><dt>Space / ↓ / → / 上滑</dt><dd>前往下一幕</dd></div>
+          <div><dt>↑ / ← / 下滑</dt><dd>返回上一幕</dd></div>
+          <div><dt>横向滑动</dt><dd>切换当前幕焦点对象</dd></div>
+          <div><dt>O</dt><dd>打开幕次快照总览</dd></div>
+          <div><dt>M</dt><dd>开启 / 静音生成式声景</dd></div>
+          <div><dt>?</dt><dd>打开 / 关闭快捷键说明</dd></div>
+          <div><dt>Esc</dt><dd>关闭当前目录或面板</dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- About & Lifestyle Dialog -->
+  <dialog class="cinema-dialog" id="dialog-about" aria-labelledby="dialog-about-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h3 id="dialog-about-title">关于我</h3>
+        <button type="button" class="dialog-close" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll" data-scrollable>
+        <div class="dialog-about-section" id="dialog-about-section">
+          <div class="dialog-profile-head">
+            <img class="dialog-avatar" id="dialog-about-avatar" alt="头像" hidden />
+            <div>
+              <strong id="dialog-about-name"></strong>
+              <span class="dialog-profile-meta" id="dialog-about-meta"></span>
+            </div>
+          </div>
+          <p class="dialog-about-body" id="dialog-about-body"></p>
+          <ul class="dialog-mottos" id="dialog-about-mottos" hidden></ul>
+        </div>
+        <div class="dialog-life-section" id="dialog-life-section" hidden>
+          <h4 class="dialog-sec-heading" id="dialog-life-title">日常与志趣</h4>
+          <p class="dialog-sec-sub" id="dialog-life-sub" hidden></p>
+          <div class="dialog-life-list" id="dialog-life-list"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contact, Friends & Sponsor Dialog -->
+  <dialog class="cinema-dialog" id="dialog-contact" aria-labelledby="dialog-contact-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialog-contact-title">联系站长</h3>
+          <p class="dialog-sub" id="dialog-contact-sub" hidden></p>
+        </div>
+        <button type="button" class="dialog-close" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll" data-scrollable>
+        <div class="dialog-contacts" id="dialog-contacts-list"></div>
+        <div class="dialog-qr" id="dialog-qr-box" hidden>
+          <img id="dialog-qr-img" alt="二维码" />
+          <p id="dialog-qr-caption"></p>
+        </div>
+        <div class="dialog-extra-section" id="dialog-friends-section" hidden>
+          <h4 class="dialog-sec-heading" id="dialog-friends-title">同路友人</h4>
+          <div class="dialog-sites" id="dialog-friends-list"></div>
+        </div>
+        <div class="dialog-extra-section" id="dialog-sponsor-section" hidden>
+          <h4 class="dialog-sec-heading" id="dialog-sponsor-title">赞赏支持</h4>
+          <p class="dialog-sec-sub" id="dialog-sponsor-desc" hidden></p>
+          <div class="dialog-qr" id="dialog-sponsor-qr-box" hidden>
+            <img id="dialog-sponsor-qr-img" alt="赞赏二维码" />
+          </div>
+          <ul class="dialog-sponsor-list" id="dialog-sponsor-list" hidden></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div class="cinema-toast" id="cinema-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/src/main.ts"></script>
+  <!--SSR_CUSTOM_FOOTER-->
+</body>
+</html>
